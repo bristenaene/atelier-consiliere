@@ -1,0 +1,1329 @@
+{
+ "actualizat": "29 octombrie 2026",
+ "cicluri": [
+  {
+   "id": "prescolar",
+   "nume": "Preșcolar",
+   "clase": [
+    "pre35",
+    "pre56"
+   ],
+   "disciplina": "Dezvoltare personală la grădiniță",
+   "programa": "Curriculumul pentru educație timpurie (OMEN nr. 4694/02.08.2019)",
+   "ore": "Activități pentru dezvoltare personală (ADP), rutine, tranziții",
+   "descriere": "Emoții, relații cu ceilalți copii, rutine, igienă și autonomie, prin joc, povești și rutinele zilei.",
+   "notaProgram": "La grădiniță nu există competențe specifice: curriculumul este organizat pe domenii de dezvoltare, cu dimensiuni și comportamente vizate. Modulele de mai jos urmează domeniile de dezvoltare relevante pentru consiliere; formulările exacte ale dimensiunilor și comportamentelor se preiau din curriculum."
+  },
+  {
+   "id": "primar",
+   "nume": "Primar",
+   "clase": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "disciplina": "Dezvoltare personală · Consiliere și orientare",
+   "programa": "Dezvoltare personală, clasa pregătitoare – a II-a (OMEN nr. 3418/19.03.2013); Consiliere și orientare, clasele a III-a – a IV-a",
+   "ore": "CP: 2 ore/săpt. · I–II: 1 oră/săpt. · III–IV: opțional",
+   "descriere": "Cine sunt eu, emoțiile de bază, prietenia, rutinele de învățare și primele meserii; apoi consiliere și orientare la clasele a III-a – a IV-a.",
+   "notaProgram": "Conform planului-cadru pentru învățământul primar (OMEN nr. 3371/2013), Dezvoltarea personală are 2 ore la clasa pregătitoare și câte o oră la clasele I–II. La clasele a III-a – a IV-a aria Consiliere și orientare nu are ore în trunchiul comun; se poate desfășura ca disciplină opțională (curriculum la decizia școlii, 0–1 oră). De confirmat programa opționalului adoptată de școală."
+  },
+  {
+   "id": "gimnaziu",
+   "nume": "Gimnaziu",
+   "clase": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "disciplina": "Consiliere școlară și dezvoltare personală",
+   "programa": "Programa școlară Consiliere și dezvoltare personală, clasele a V-a – a VIII-a",
+   "ore": "1 oră pe săptămână",
+   "descriere": "Autocunoaștere, emoții și relații, învățare eficientă și primii pași spre alegerea traseului educațional."
+  },
+  {
+   "id": "liceu",
+   "nume": "Liceu",
+   "clase": [
+    "9",
+    "10"
+   ],
+   "disciplina": "Consiliere școlară și orientare vocațională",
+   "programa": "Programa școlară Dezvoltare personală și consiliere în carieră, clasele a IX-a – a XII-a, trunchi comun",
+   "ore": "1 oră pe săptămână",
+   "descriere": "Resurse personale, stare de bine, strategii de învățare, decizii de carieră și stil de viață sănătos."
+  }
+ ],
+ "competenteGenerale": {
+  "prescolar": [
+   "I. Dezvoltarea fizică, a sănătății și igienei personale",
+   "II. Dezvoltarea socio-emoțională",
+   "III. Capacități și atitudini în învățare",
+   "IV. Dezvoltarea limbajului, a comunicării și a premiselor citirii și scrierii",
+   "V. Dezvoltarea cognitivă și cunoașterea lumii"
+  ],
+  "primar": [
+   "Dezvoltare personală (CP – a II-a): 1. Manifestarea interesului pentru autocunoaștere și a atitudinii pozitive față de sine și față de ceilalți",
+   "2. Exprimarea adecvată a emoțiilor în interacțiunea cu copii și adulți cunoscuți",
+   "3. Utilizarea abilităților și a atitudinilor specifice învățării în context școlar",
+   "Consiliere și orientare (a III-a – a IV-a): competențele se preiau din programa opționalului adoptată de școală (de confirmat)."
+  ],
+  "gimnaziu": [
+   "1. Adoptarea atitudinilor pozitive față de sine și a unui stil de viață sănătos și echilibrat",
+   "2. Relaționarea armonioasă cu ceilalți în contexte școlare și extrașcolare",
+   "3. Reflectarea asupra motivației și eficacității strategiilor pentru progres în învățare",
+   "4. Luarea deciziilor legate de continuarea studiilor și carieră prin valorificarea informațiilor despre sine, educație și ocupații"
+  ],
+  "liceu": [
+   "CG 1 – Valorificarea autocunoașterii și a resurselor socio-emoționale în vederea dezvoltării personale și a orientării în carieră",
+   "CG 2 – Optimizarea strategiilor de învățare și de management al carierei într-o lume aflată în continuă schimbare",
+   "CG 3 – Adoptarea unui stil de viață sănătos și echilibrat prin alegeri informate și comportamente responsabile"
+  ]
+ },
+ "clase": {
+  "0": {
+   "nume": "Clasa pregătitoare",
+   "scurt": "P",
+   "ciclu": "primar",
+   "disciplina": "Dezvoltare personală",
+   "accent": "Adaptarea la școală, emoțiile de bază, rutinele clasei.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "competente": [
+      [
+       "1.1",
+       "Identificarea unor trăsături personale elementare"
+      ],
+      [
+       "1.2",
+       "Identificarea unor obiecte și activități simple de igienă personală"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Recunoașterea emoțiilor de bază în situații simple, familiare"
+      ],
+      [
+       "2.2",
+       "Identificarea regulilor de comunicare în activitatea școlară"
+      ],
+      [
+       "2.3",
+       "Explorarea caracteristicilor ființelor și obiectelor preferate și a interacțiunii simple cu acestea"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Organizarea învățării și pregătirea pentru viață",
+     "competente": [
+      [
+       "3.1",
+       "Identificarea unor rutine în activitatea școlară"
+      ],
+      [
+       "3.2",
+       "Aplicarea unor tehnici simple care sprijină învățarea și succesul școlar"
+      ],
+      [
+       "3.3",
+       "Identificarea hobby-urilor, jocurilor și activităților preferate"
+      ]
+     ]
+    }
+   ]
+  },
+  "1": {
+   "nume": "Clasa I",
+   "scurt": "I",
+   "ciclu": "primar",
+   "disciplina": "Dezvoltare personală",
+   "accent": "Emoții și limbaj nonverbal, prietenia, sarcini de lucru, meserii cunoscute.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "competente": [
+      [
+       "1.1",
+       "Prezentarea unor trăsături personale elementare, în contexte variate"
+      ],
+      [
+       "1.2",
+       "Identificarea unor reguli de igienă personală"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Asocierea emoțiilor de bază cu elemente simple de limbaj nonverbal și paraverbal"
+      ],
+      [
+       "2.2",
+       "Transmiterea unor mesaje verbale și nonverbale simple despre propriile experiențe de viață"
+      ],
+      [
+       "2.3",
+       "Explorarea caracteristicilor necesare pentru a fi bun prieten"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Organizarea învățării și pregătirea pentru viață",
+     "competente": [
+      [
+       "3.1",
+       "Identificarea unor sarcini de lucru simple în contexte variate"
+      ],
+      [
+       "3.2",
+       "Evidențierea importanței învățării pentru propria persoană"
+      ],
+      [
+       "3.3",
+       "Explorarea unor meserii cunoscute sau preferate"
+      ]
+     ]
+    }
+   ]
+  },
+  "2": {
+   "nume": "Clasa a II-a",
+   "scurt": "II",
+   "ciclu": "primar",
+   "disciplina": "Dezvoltare personală",
+   "accent": "Asemănări și diferențe, ascultare activă, programul zilei, utilitatea meseriilor.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "nota": "În textul programei, a doua competență de la clasa a II-a apare numerotată 1.3 (nu 1.2). Am păstrat numerotarea din document.",
+     "competente": [
+      [
+       "1.1",
+       "Stabilirea unor asemănări și deosebiri între sine și ceilalți, după criterii simple"
+      ],
+      [
+       "1.3",
+       "Respectarea unor reguli de igienă personală"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Exprimarea emoțiilor de bază în situații variate"
+      ],
+      [
+       "2.2",
+       "Utilizarea unor elemente de ascultare activă"
+      ],
+      [
+       "2.3",
+       "Explorarea abilităților de relaționare cu ceilalți"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Organizarea învățării și pregătirea pentru viață",
+     "competente": [
+      [
+       "3.1",
+       "Realizarea unui program zilnic de activități, cu sprijinul adulților"
+      ],
+      [
+       "3.2",
+       "Prezentarea condițiilor (instrumente, persoane, contexte) care fac învățarea ușoară sau dificilă"
+      ],
+      [
+       "3.3",
+       "Prezentarea utilității unor meserii/profesii cunoscute"
+      ]
+     ]
+    }
+   ]
+  },
+  "3": {
+   "nume": "Clasa a III-a",
+   "scurt": "III",
+   "ciclu": "primar",
+   "disciplina": "Consiliere și orientare (opțional)",
+   "accent": "Încredere în sine, gestionarea furiei, colaborare, obiceiuri de învățare.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    },
+    {
+     "id": "inv",
+     "nume": "Managementul învățării",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    },
+    {
+     "id": "car",
+     "nume": "Lumea meseriilor",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    }
+   ]
+  },
+  "4": {
+   "nume": "Clasa a IV-a",
+   "scurt": "IV",
+   "ciclu": "primar",
+   "disciplina": "Consiliere și orientare (opțional)",
+   "accent": "Pregătirea pentru gimnaziu: responsabilitate, conflicte, siguranță online.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    },
+    {
+     "id": "inv",
+     "nume": "Managementul învățării",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    },
+    {
+     "id": "car",
+     "nume": "Lumea meseriilor",
+     "nota": "Competențe de confirmat în programa opționalului adoptată de școală.",
+     "competente": []
+    }
+   ]
+  },
+  "5": {
+   "nume": "Clasa a V-a",
+   "ciclu": "gimnaziu",
+   "accent": "Ton cald, concret, jocuri și povești.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "competente": [
+      [
+       "1.1",
+       "Identificarea resurselor și limitelor personale specifice vârstei"
+      ],
+      [
+       "1.2",
+       "Analiza surselor de stres și a consecințelor acestuia asupra sănătății și stării de bine"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Recunoașterea unei varietăți de emoții trăite în raport cu sine și cu ceilalți"
+      ],
+      [
+       "2.2",
+       "Acordarea feedback-ului pozitiv în relaționarea cu ceilalți"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Managementul învățării",
+     "competente": [
+      [
+       "3.1",
+       "Identificarea factorilor personali și de context care facilitează/blochează învățarea"
+      ],
+      [
+       "3.2",
+       "Prezentarea progreselor în învățare, utilizând modalități variate de comunicare"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul carierei",
+     "nota": "În programă, competențele acestui domeniu la clasa a V-a apar numerotate 3.1 și 3.2 (sub competența generală 4). Probabil 4.1 și 4.2 – de confirmat.",
+     "competente": [
+      [
+       "3.1*",
+       "Recunoașterea oportunităților pe care le oferă educația pentru alegerea carierei"
+      ],
+      [
+       "3.2*",
+       "Identificarea unor ocupații din domenii diferite de activitate și a beneficiilor acestora pentru persoană și pentru societate"
+      ]
+     ]
+    }
+   ]
+  },
+  "6": {
+   "nume": "Clasa a VI-a",
+   "ciclu": "gimnaziu",
+   "accent": "Ton cald, concret; mai multă reflecție personală.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "competente": [
+      [
+       "1.1",
+       "Explorarea direcțiilor de dezvoltare a caracteristicilor personale"
+      ],
+      [
+       "1.2",
+       "Identificarea alternativelor de soluționare a unor situații de stres pentru asigurarea stării de bine"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Exprimarea emoțiilor în acord cu nevoile personale și cu specificul situațiilor"
+      ],
+      [
+       "2.2",
+       "Identificarea elementelor comunicării eficiente în medii reale și virtuale"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Managementul învățării",
+     "competente": [
+      [
+       "3.1",
+       "Auto-evaluarea progreselor în învățare, utilizând instrumente simple de planificare și monitorizare"
+      ],
+      [
+       "3.2",
+       "Manifestarea interesului pentru a învăța de la ceilalți și pentru a-i sprijini pe ceilalți în învățare"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul carierei",
+     "competente": [
+      [
+       "4.1",
+       "Compararea unor trasee educaționale din perspectiva alegerii carierei"
+      ],
+      [
+       "4.2",
+       "Analiza unor ocupații din perspectiva responsabilităților, condițiilor de lucru și a consecințelor asupra stilului de viață"
+      ]
+     ]
+    }
+   ]
+  },
+  "7": {
+   "nume": "Clasa a VII-a",
+   "ciclu": "gimnaziu",
+   "accent": "Ton mai matur, orientat spre scopuri și decizii.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "competente": [
+      [
+       "1.1",
+       "Planificarea acțiunilor specifice dezvoltării personale din perspectiva auto-eficacității"
+      ],
+      [
+       "1.2",
+       "Autoevaluarea stilului de viață sănătos în raport cu mediul de viață"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Manifestarea empatiei în raport cu diferențele individuale și de grup"
+      ],
+      [
+       "2.2",
+       "Exprimarea asertivă în interacțiuni școlare, familiale și comunitare"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Managementul învățării",
+     "competente": [
+      [
+       "3.1",
+       "Integrarea în programul zilnic a unor rutine privind auto-disciplina și stilul de viață sănătos"
+      ],
+      [
+       "3.2",
+       "Raportarea reflexivă și constructivă asupra reușitelor și nereușitelor în învățare"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul carierei",
+     "competente": [
+      [
+       "4.1",
+       "Formularea unor scopuri personale referitoare la educație, carieră și stil de viață"
+      ],
+      [
+       "4.2",
+       "Evaluarea corespondenței dintre aspirațiile personale, cerințele unei ocupații și nivelul de educație necesar"
+      ]
+     ]
+    }
+   ]
+  },
+  "8": {
+   "nume": "Clasa a VIII-a",
+   "ciclu": "gimnaziu",
+   "accent": "Decizii, Evaluarea Națională și alegerea liceului.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și stil de viață sănătos",
+     "competente": [
+      [
+       "1.1",
+       "Reflectarea critică asupra resurselor personale și a modelelor de reușită în raport cu aspirațiile educaționale și de carieră"
+      ],
+      [
+       "1.2",
+       "Luarea deciziilor sigure și sănătoase pentru prevenirea situațiilor cu potențial de risc sau de criză"
+      ]
+     ]
+    },
+    {
+     "id": "emo",
+     "nume": "Dezvoltare emoțională și socială",
+     "competente": [
+      [
+       "2.1",
+       "Manifestarea unor forme simple de autocontrol și autoreglare"
+      ],
+      [
+       "2.2",
+       "Negocierea conflictelor prin diferite tehnici de comunicare"
+      ]
+     ]
+    },
+    {
+     "id": "inv",
+     "nume": "Managementul învățării",
+     "competente": [
+      [
+       "3.1",
+       "Gestionarea eficientă a motivației, timpului și efortului pentru învățare în contexte variate"
+      ],
+      [
+       "3.2",
+       "Manifestarea interesului pentru învățare, ca proces personal, autonom și continuu, în contexte formale, nonformale și informale"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul carierei",
+     "competente": [
+      [
+       "4.1",
+       "Argumentarea luării unei decizii personale legate de educație, carieră și stil de viață"
+      ],
+      [
+       "4.2",
+       "Construirea unui plan personal de educație și carieră"
+      ]
+     ]
+    }
+   ]
+  },
+  "9": {
+   "nume": "Clasa a IX-a",
+   "ciclu": "liceu",
+   "accent": "Elevii DESCOPERĂ: abilități, valori, puncte tari.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și dezvoltare socio-emoțională",
+     "competente": [
+      [
+       "CS 1.1",
+       "Explorarea resurselor personale și a impactului acestora asupra sinelui, educației și carierei"
+      ],
+      [
+       "CS 1.2",
+       "Utilizarea optimă a abilităților de relaționare și comunicare în contexte personale și sociale diverse"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul învățării și al dezvoltării carierei",
+     "competente": [
+      [
+       "CS 2.1",
+       "Aplicarea unor tehnici, metode și strategii optime de învățare, utile în procesul dezvoltării personale și a carierei"
+      ],
+      [
+       "CS 2.2",
+       "Explorarea factorilor care influențează alegerile personale și de carieră"
+      ]
+     ]
+    },
+    {
+     "id": "stil",
+     "nume": "Stil de viață sănătos, echilibrat și sustenabil",
+     "competente": [
+      [
+       "CS 3.1",
+       "Identificarea factorilor care influențează sănătatea și echilibrul personal"
+      ],
+      [
+       "CS 3.2",
+       "Analizarea relației dintre obiceiurile zilnice și starea de sănătate fizică și mintală"
+      ]
+     ]
+    }
+   ]
+  },
+  "10": {
+   "nume": "Clasa a X-a",
+   "ciclu": "liceu",
+   "accent": "Elevii DEZVOLTĂ: exersează competențele în contexte noi.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și dezvoltare socio-emoțională",
+     "competente": [
+      [
+       "CS 1.1",
+       "Analiza critică a resurselor proprii în raport cu aspirațiile și deciziile la nivel personal, academic și de carieră"
+      ],
+      [
+       "CS 1.2",
+       "Exersarea unor tehnici de gestionare a emoțiilor pentru dezvoltarea stării de bine"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul învățării și al dezvoltării carierei",
+     "competente": [
+      [
+       "CS 2.1",
+       "Exersarea gândirii critice și creative în rezolvarea de probleme și abordarea provocărilor lumii contemporane, a vieții personale și profesionale"
+      ],
+      [
+       "CS 2.2",
+       "Analiza opțiunilor educaționale și de carieră pentru elaborarea planului de carieră din perspectiva caracteristicilor personale"
+      ]
+     ]
+    },
+    {
+     "id": "stil",
+     "nume": "Stil de viață sănătos, echilibrat și sustenabil",
+     "competente": [
+      [
+       "CS 3.1",
+       "Evaluarea propriilor obiceiuri, a rutinelor și impactul acestora asupra echilibrului personal și a relațiilor sociale"
+      ],
+      [
+       "CS 3.2",
+       "Evaluarea impactului comportamentelor cu risc asupra sănătății proprii și a comunității"
+      ]
+     ]
+    }
+   ]
+  },
+  "pre35": {
+   "nume": "Grupa mică și mijlocie (3–5 ani)",
+   "scurt": "3–5",
+   "ciclu": "prescolar",
+   "accent": "Joc, povești, păpuși și rutine; mesaje foarte scurte, multă repetiție.",
+   "module": [
+    {
+     "id": "emo",
+     "nume": "Dezvoltarea socio-emoțională",
+     "nota": "Domeniul II din Curriculumul pentru educație timpurie. Dimensiunile și comportamentele vizate se citează din curriculum.",
+     "competente": []
+    },
+    {
+     "id": "inv",
+     "nume": "Capacități și atitudini în învățare",
+     "nota": "Domeniul III: curiozitate, inițiativă, persistență în activitate.",
+     "competente": []
+    },
+    {
+     "id": "san",
+     "nume": "Sănătate, igienă personală și autonomie",
+     "nota": "Domeniul I, dimensiunea „Sănătate (nutriție, îngrijire, igienă personală)”.",
+     "competente": []
+    }
+   ]
+  },
+  "pre56": {
+   "nume": "Grupa mare (5–6 ani)",
+   "scurt": "5–6",
+   "ciclu": "prescolar",
+   "accent": "Pregătirea pentru școală: reguli de grup, prietenie, autocontrol.",
+   "module": [
+    {
+     "id": "emo",
+     "nume": "Dezvoltarea socio-emoțională",
+     "nota": "Domeniul II din Curriculumul pentru educație timpurie. Dimensiunile și comportamentele vizate se citează din curriculum.",
+     "competente": []
+    },
+    {
+     "id": "inv",
+     "nume": "Capacități și atitudini în învățare",
+     "nota": "Domeniul III: curiozitate, inițiativă, persistență în activitate.",
+     "competente": []
+    },
+    {
+     "id": "san",
+     "nume": "Sănătate, igienă personală și autonomie",
+     "nota": "Domeniul I, dimensiunea „Sănătate (nutriție, îngrijire, igienă personală)”.",
+     "competente": []
+    }
+   ]
+  }
+ },
+ "materiale": [
+  {
+   "id": "bateria-mea-de-azi",
+   "titlu": "Bateria mea de azi",
+   "tip": "Activitate de grup",
+   "clasa": "5",
+   "modul": "emo",
+   "competenta": "2.1. Recunoașterea unei varietăți de emoții trăite în raport cu sine și cu ceilalți",
+   "durata": "50 de minute",
+   "adaugat": "29.10.2026",
+   "rezumat": "Elevii învață să numească emoții și nivelul lor de energie folosind imaginea unei baterii de telefon, apoi le recunosc la personaje fictive.",
+   "obiective": [
+    "să numească cel puțin cinci emoții diferite, plăcute și neplăcute;",
+    "să asocieze o emoție cu o situație obișnuită din viața unui elev de clasa a V-a;",
+    "să recunoască emoțiile unui personaj fictiv după gesturi, mimică și context;",
+    "să identifice un lucru care îi „reîncarcă bateria” atunci când se simt obosiți sau triști."
+   ],
+   "desfasurare": [
+    [
+     "Încălzire: Cât la sută ai azi?",
+     "5 min",
+     "Profesorul desenează pe tablă o baterie de telefon goală. Fiecare elev arată cu degetele (0–5) cât de „încărcat” se simte azi. Nimeni nu explică de ce; e suficient gestul."
+    ],
+    [
+     "Dicționarul emoțiilor",
+     "10 min",
+     "Pe grupe de 4, elevii primesc cartonașe cu emoții (bucurie, entuziasm, calm, mândrie, plictiseală, îngrijorare, tristețe, furie, rușine, surpriză). Le sortează pe două coloane: „îmi dă energie” / „îmi consumă energia”. Discuție scurtă: toate emoțiile sunt normale și ne spun ceva."
+    ],
+    [
+     "Situații din viața lui Matei și a Ioanei",
+     "15 min",
+     "Fiecare grupă primește o situație fictivă (Matei a uitat tema și autobuzul a întârziat; Ioana a fost aleasă căpitan în echipa de handbal; colegul nou nu are cu cine sta în pauză). Grupa decide ce simte personajul, cât de plină e bateria lui și mimează scena fără cuvinte. Celelalte grupe ghicesc emoția."
+    ],
+    [
+     "Ce îmi încarcă bateria?",
+     "12 min",
+     "Individual, pe fișa „Bateria mea”, elevii desenează bateria și scriu sau desenează trei lucruri care îi încarcă (muzică, joacă afară, o discuție cu bunica, desen). Cine vrea, citește unul cu voce tare."
+    ],
+    [
+     "Bilet de ieșire",
+     "8 min",
+     "Fiecare completează pe un bilețel: „O emoție nouă pe care am învățat-o azi: …” și „Când bateria mea e descărcată, pot să …”. Bilețelele se lasă într-o cutie, nesemnate."
+    ]
+   ],
+   "necesare": [
+    "Cartonașe cu emoții (câte un set pe grupă)",
+    "Cartonașe cu situații fictive",
+    "Fișa „Bateria mea” (adaptare după „4 Fisa Baterie Cum te simti”, din banca proiectului)",
+    "Creioane colorate"
+   ],
+   "evaluare": [
+    "Observarea participării la sortarea emoțiilor și la mimă (fără note).",
+    "Biletul de ieșire: profesorul verifică dacă elevii pot numi o emoție și o strategie de reîncărcare.",
+    "Întrebare de reflecție: „Cum îți dai seama că un coleg are bateria descărcată?”"
+   ],
+   "ces": [
+    "Cartonașe cu emoticoane alături de cuvânt, pentru elevii cu dificultăți de citire.",
+    "Elevii care nu se simt confortabil să mimeze pot avea rolul de „cronometror” sau „cititor de situații”.",
+    "Fișa poate fi completată doar prin desen."
+   ],
+   "sensibil": false
+  },
+  {
+   "id": "cine-sunt-cine-devin",
+   "titlu": "Cine sunt eu și cine vreau să devin?",
+   "tip": "Fișă de lucru + activitate",
+   "clasa": "9",
+   "modul": "auto",
+   "competenta": "CS 1.1. Explorarea resurselor personale și a impactului acestora asupra sinelui, educației și carierei",
+   "durata": "50 de minute",
+   "adaugat": "29.10.2026",
+   "rezumat": "Elevii își cartografiază punctele tari, valorile și interesele și transformă o trăsătură considerată dezavantaj într-o resursă.",
+   "obiective": [
+    "să identifice trei puncte tari și două valori personale;",
+    "să reformuleze o trăsătură percepută ca dezavantaj într-o resursă (ex. timiditate → atenție la detalii);",
+    "să coreleze o resursă personală cu o alegere educațională sau de carieră."
+   ],
+   "desfasurare": [
+    [
+     "Minutul de aur",
+     "7 min",
+     "În perechi, fiecare elev vorbește un minut despre un lucru pe care îl face bine (în școală, acasă, la sport, online). Partenerul ascultă și notează o calitate pe care a observat-o."
+    ],
+    [
+     "Harta resurselor",
+     "15 min",
+     "Pe fișă, elevii completează patru zone: puncte tari, valori, interese, lucruri pe care vreau să le dezvolt. Profesorul oferă o listă de sprijin cu exemple de valori (siguranță, creativitate, libertate, a ajuta, recunoaștere)."
+    ],
+    [
+     "Reformulează trăsătura",
+     "10 min",
+     "Pe grupe, elevii primesc trăsături „incomode” (încăpățânare, emotivitate, neliniște) și le găsesc partea de resursă. Exemplul din programă: timiditate – sensibilitate și atenție la detalii; încăpățânare – determinare și ambiție."
+    ],
+    [
+     "De la resursă la drum",
+     "12 min",
+     "Fiecare elev alege o resursă de pe hartă și scrie două trasee posibile în care ar conta (un profil de liceu, o facultate, o meserie, un voluntariat). Câțiva voluntari prezintă."
+    ],
+    [
+     "Reflecție",
+     "6 min",
+     "Răspuns scris scurt: „Ce resursă a mea am descoperit sau am privit altfel azi?”"
+    ]
+   ],
+   "necesare": [
+    "Fișa „Harta resurselor” (A4)",
+    "Lista de valori pentru sprijin",
+    "Cartonașe cu trăsături pentru grupe",
+    "Idei suplimentare: „3 kit fise liceu” din banca proiectului"
+   ],
+   "evaluare": [
+    "Fișa completată intră în portofoliul de autocunoaștere al elevului.",
+    "Autoevaluare pe o scală simplă: „Cât de clar îmi sunt acum punctele tari? (puțin / parțial / clar)”, fără scoruri bune sau rele."
+   ],
+   "ces": [
+    "Lista de valori și de puncte tari oferită cu exemple concrete, pentru a reduce efortul de formulare.",
+    "Prezentarea poate fi înlocuită cu un bilet predat profesorului.",
+    "Timp suplimentar pentru completarea hărții."
+   ],
+   "sensibil": false
+  },
+  {
+   "id": "fetele-emotiilor",
+   "titlu": "Fețele emoțiilor",
+   "tip": "Activitate de grup",
+   "clasa": "0",
+   "modul": "emo",
+   "competenta": "2.1. Recunoașterea emoțiilor de bază în situații simple, familiare",
+   "durata": "35 de minute",
+   "adaugat": "29.10.2026",
+   "rezumat": "Copiii recunosc bucuria, tristețea, frica și furia pe fețele unor personaje și în situații din ziua lor de școală.",
+   "obiective": [
+    "să denumească cele patru emoții de bază: bucurie, tristețe, frică, furie;",
+    "să recunoască emoția unui personaj după expresia feței;",
+    "să asocieze o emoție cu o situație obișnuită de la școală sau de acasă."
+   ],
+   "desfasurare": [
+    [
+     "Salutul emoțiilor",
+     "5 min",
+     "În cerc, învățătoarea arată pe rând patru cartonașe mari cu fețe (bucurie, tristețe, frică, furie). Copiii imită fața și spun numele emoției în cor."
+    ],
+    [
+     "Ursulețul Pufi",
+     "10 min",
+     "Învățătoarea spune o poveste scurtă cu o păpușă sau un ursuleț: Pufi primește un desen în dar, pierde mingea, aude un tunet, un coleg îi strică turnul. După fiecare scenă, copiii ridică fața potrivită."
+    ],
+    [
+     "Ce simte copilul?",
+     "10 min",
+     "Pe perechi, copiii primesc imagini cu situații de la școală (prima zi, joaca în pauză, căderea pe hol, așteptarea părinților). Arată fața emoției și o așază lângă imagine pe tablă."
+    ],
+    [
+     "Oglinda",
+     "5 min",
+     "Un copil face o față, perechea lui spune ce emoție vede. Se schimbă rolurile."
+    ],
+    [
+     "Cercul de închidere",
+     "5 min",
+     "Fiecare copil alege fața care arată cum se simte acum și o pune în „borcanul emoțiilor”. Cine vrea spune de ce."
+    ]
+   ],
+   "necesare": [
+    "Patru cartonașe mari cu fețe ale emoțiilor de bază",
+    "O păpușă sau un ursuleț de pluș",
+    "Imagini cu situații familiare de la școală",
+    "Un borcan sau o cutie decorată"
+   ],
+   "evaluare": [
+    "Observarea directă: copilul arată fața potrivită pentru fiecare scenă din poveste.",
+    "Fără note sau clasamente; se laudă efortul, nu răspunsul corect."
+   ],
+   "ces": [
+    "Imaginile pot fi mărite și cu contur gros pentru copiii cu deficiențe de vedere.",
+    "Copiii care nu vorbesc încă în grup pot participa doar arătând cartonașul.",
+    "Rutina se poate repeta zilnic, la începutul programului, pentru consolidare."
+   ],
+   "sensibil": false
+  }
+ ],
+ "resurse": [
+  {
+   "titlu": "Povestea lui Scânteie (furie)",
+   "fisier": "4 Povestea lui scânteie-furie.pdf; 3 povestea scanteie",
+   "tema": "Emoții și autoreglare",
+   "clase": [
+    "pre56",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Fișa Baterie – Cum te simți?",
+   "fisier": "4 Fisa Baterie Cum te simti.pdf",
+   "tema": "Emoții",
+   "clase": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Asocieri: cum mă face să mă simt",
+   "fisier": "6 Asocieri Emotiicum ma face sa ma simt fisa.pdf",
+   "tema": "Emoții",
+   "clase": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Cum îmi calmez emoțiile (planșă)",
+   "fisier": "6 cum calmez emotiile-colorat si afisat.pdf",
+   "tema": "Autoreglare",
+   "clase": [
+    "pre56",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Roata soluțiilor",
+   "fisier": "13 roata solutiilor.pdf",
+   "tema": "Rezolvarea conflictelor",
+   "clase": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Vântul bate pentru cine…",
+   "fisier": "1 Vântul bate pentru cine....pdf",
+   "tema": "Joc de cunoaștere",
+   "clase": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "auto"
+  },
+  {
+   "titlu": "Jurnal de mindfulness pentru copii",
+   "fisier": "7 jurnal mindfulness pentru copii.pdf",
+   "tema": "Stare de bine, stres",
+   "clase": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "auto"
+  },
+  {
+   "titlu": "Secretul bucuriei: povești terapeutice, mandale, respirație",
+   "fisier": "14 SECRETUL BUCURIEI ….pdf",
+   "tema": "Mindfulness, stare de bine",
+   "clase": [
+    "pre35",
+    "pre56",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "auto"
+  },
+  {
+   "titlu": "Fișe de identificare a motivației școlare",
+   "fisier": "6 Fise_identificare_motivatie_scolara.pdf",
+   "tema": "Motivație",
+   "clase": [
+    "6",
+    "7",
+    "8"
+   ],
+   "sectiune": "clase",
+   "modul": "inv"
+  },
+  {
+   "titlu": "Cum să înveți eficient – gimnaziu (prezentare)",
+   "fisier": "3 Cum sa inveti eficient- Gimnaziu.pptx",
+   "tema": "Strategii de învățare",
+   "clase": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "sectiune": "clase",
+   "modul": "inv"
+  },
+  {
+   "titlu": "De ce avem nevoie de reguli + planșe cu reguli",
+   "fisier": "10 de ce avem nevoie de reguli.pdf; 9 și 11 planșe cu reguli",
+   "tema": "Reguli de grup",
+   "clase": [
+    "pre56",
+    "0",
+    "1",
+    "2",
+    "5"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "În siguranță – așa da, așa nu",
+   "fisier": "in siguranta asa da asa nu.pdf",
+   "tema": "Siguranță personală",
+   "clase": [
+    "pre56",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sectiune": "clase",
+   "modul": "auto",
+   "sensibil": true
+  },
+  {
+   "titlu": "Kit Bullying",
+   "fisier": "8 Kit Bullying.pdf",
+   "tema": "Bullying",
+   "clase": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "sectiune": "clase",
+   "modul": "emo",
+   "sensibil": true
+  },
+  {
+   "titlu": "Prezentare multimedia Bullying pentru elevi",
+   "fisier": "11 Prezentare cu resurse multimedia Bullying_pentru elevi- ppt.pptx",
+   "tema": "Bullying",
+   "clase": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "sectiune": "clase",
+   "modul": "emo",
+   "sensibil": true
+  },
+  {
+   "titlu": "Quiz Bullying",
+   "fisier": "12 QUIZ BULLYING.ppt (format vechi; necesită salvare ca .pptx)",
+   "tema": "Bullying",
+   "clase": [
+    "6",
+    "7",
+    "8"
+   ],
+   "sectiune": "clase",
+   "modul": "emo",
+   "sensibil": true
+  },
+  {
+   "titlu": "Fișe de lucru Violență",
+   "fisier": "2 și 5 Fise-de-Lucru-Violenta_Bonus.pdf",
+   "tema": "Prevenirea violenței",
+   "clase": [
+    "7",
+    "8",
+    "9"
+   ],
+   "sectiune": "clase",
+   "modul": "emo",
+   "sensibil": true
+  },
+  {
+   "titlu": "Managementul furiei pentru adolescenți",
+   "fisier": "2 / 5 Carte Managementul furiei pentru adolescenti.pdf",
+   "tema": "Furie, autocontrol",
+   "clase": [
+    "8",
+    "9",
+    "10"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Caiet de mindfulness pentru liceu",
+   "fisier": "1 caiet de mindfulness liceu.pdf",
+   "tema": "Stare de bine",
+   "clase": [
+    "9",
+    "10"
+   ],
+   "sectiune": "clase",
+   "modul": "auto"
+  },
+  {
+   "titlu": "Kit de fișe pentru liceu",
+   "fisier": "3 kit fise liceu.pdf",
+   "tema": "Autocunoaștere, carieră",
+   "clase": [
+    "9",
+    "10"
+   ],
+   "sectiune": "clase",
+   "modul": "auto"
+  },
+  {
+   "titlu": "Psihoeducație: anxietate și depresie (prezentare)",
+   "fisier": "4 Psihoeducație - anxietate și depresie.pptx",
+   "tema": "Sănătate mintală",
+   "clase": [
+    "9",
+    "10"
+   ],
+   "sectiune": "clase",
+   "modul": "stil",
+   "sensibil": true
+  },
+  {
+   "titlu": "Consilierea școlară – grupa mică (prezentare)",
+   "fisier": "Consilierea Scolara Grupa Mica.pptx",
+   "tema": "Activități de consiliere la grădiniță",
+   "clase": [
+    "pre35"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Reguli de comportament la grădiniță",
+   "fisier": "12 reguli comportament la gradinita.pdf",
+   "tema": "Reguli de grup",
+   "clase": [
+    "pre35",
+    "pre56"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Activități pentru grădiniță",
+   "fisier": "5 GRADINITA 11 simona facebook.pdf",
+   "tema": "Socio-emoțional",
+   "clase": [
+    "pre35",
+    "pre56"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Cum îmi calmez emoțiile (planșă)",
+   "fisier": "6 cum calmez emotiile-colorat si afisat.pdf",
+   "tema": "Autoreglare",
+   "clase": [
+    "pre35"
+   ],
+   "sectiune": "clase",
+   "modul": "emo"
+  },
+  {
+   "titlu": "Jurnal de mindfulness pentru copii",
+   "fisier": "7 jurnal mindfulness pentru copii.pdf",
+   "tema": "Stare de bine",
+   "clase": [
+    "pre56"
+   ],
+   "sectiune": "clase",
+   "modul": "san"
+  },
+  {
+   "titlu": "În siguranță – așa da, așa nu",
+   "fisier": "in siguranta asa da asa nu.pdf",
+   "tema": "Siguranță personală",
+   "clase": [
+    "pre35"
+   ],
+   "sectiune": "clase",
+   "modul": "san",
+   "sensibil": true
+  },
+  {
+   "titlu": "Strategii de lucru pentru elevii cu CES",
+   "fisier": "15 Strategii de lucru pentru elevii cu CES.pdf",
+   "tema": "Incluziune",
+   "sectiune": "profesori"
+  },
+  {
+   "titlu": "Carte de exerciții pentru consiliere școlară",
+   "fisier": "1 Bonus Carte Exercitii consiliere scolara.pdf",
+   "tema": "Bancă de exerciții",
+   "sectiune": "profesori"
+  },
+  {
+   "titlu": "Informații generale „Săptămâna altfel”",
+   "fisier": "2 Informatii generale Saptamana altfel.pdf",
+   "tema": "Programe școlare speciale",
+   "sectiune": "profesori"
+  },
+  {
+   "titlu": "Strategii de disciplinare pozitivă",
+   "fisier": "12 Bonus Strategii de disciplinare pozitiva_material pentru parinti.pdf",
+   "tema": "Disciplină pozitivă",
+   "sectiune": "parinti"
+  }
+ ],
+ "cariera": [
+  {
+   "titlu": "Ministerul Educației",
+   "url": "https://www.edu.ro",
+   "nota": "Calendarul Evaluării Naționale, admiterii în liceu și bacalaureatului.",
+   "verifica": true
+  },
+  {
+   "titlu": "Admitere în liceu (portalul oficial)",
+   "url": "https://admitere.edu.ro",
+   "nota": "Oferta de locuri și ultimele medii de admitere, pe județe.",
+   "verifica": true
+  },
+  {
+   "titlu": "ISJ Brașov",
+   "url": "https://www.isjbrasov.ro",
+   "nota": "Oferta educațională județeană, Târgul ofertelor educaționale.",
+   "verifica": true
+  },
+  {
+   "titlu": "go.ise.ro",
+   "url": "https://go.ise.ro",
+   "nota": "Ocupații corelate cu disciplinele școlare (recomandat în programa de gimnaziu)."
+  },
+  {
+   "titlu": "Alege-ți drumul",
+   "url": "https://www.alegetidrumul.ro",
+   "nota": "Explorarea traseelor educaționale (recomandat în programa de gimnaziu)."
+  },
+  {
+   "titlu": "ANOFM",
+   "url": "https://www.anofm.ro",
+   "nota": "Piața muncii, locuri vacante, ocupații cerute.",
+   "verifica": true
+  }
+ ]
+}
