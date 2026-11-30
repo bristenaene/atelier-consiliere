@@ -128,10 +128,13 @@ export async function seedDatabase(site) {
         }
         await conn.query('DELETE FROM cariera');
         for (const [i, c] of site.cariera.entries()) {
-            await conn.execute(
-                'INSERT INTO cariera (ordine, titlu, url, verifica, continut) VALUES (?, ?, ?, ?, ?)',
-                [i, c.titlu, c.url, Boolean(c.verifica), json(c)]
-            );
+            await conn.execute('INSERT INTO cariera (ordine, titlu, url, verifica, continut) VALUES (?, ?, ?, ?, ?)', [
+                i,
+                c.titlu,
+                c.url,
+                Boolean(c.verifica),
+                json(c)
+            ]);
         }
         await conn.commit();
     } catch (error) {
@@ -156,7 +159,9 @@ export async function initializeDatabase({ retries = 30, delayMs = 2000 } = {}) 
     }
     const site = JSON.parse(await readFile(SEED_FILE, 'utf8'));
     await seedDatabase(site);
-    console.log(`Seed: ${site.materiale.length} materiale, ${site.resurse.length} resurse, ${Object.keys(site.clase).length} clase.`);
+    console.log(
+        `Seed: ${site.materiale.length} materiale, ${site.resurse.length} resurse, ${Object.keys(site.clase).length} clase.`
+    );
 }
 
 export async function checkDatabase() {
@@ -218,7 +223,10 @@ export async function getClasa(id) {
 }
 
 export async function saveInterventie(cerere, plan) {
-    const [result] = await pool.execute('INSERT INTO interventii (cerere, plan) VALUES (?, ?)', [json(cerere), json(plan)]);
+    const [result] = await pool.execute('INSERT INTO interventii (cerere, plan) VALUES (?, ?)', [
+        json(cerere),
+        json(plan)
+    ]);
     return Number(result.insertId);
 }
 

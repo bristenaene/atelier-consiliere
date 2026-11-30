@@ -1,3 +1,5 @@
+# REGISTRY gol = imagini locale (docker compose up --build).
+# REGISTRY=<cont>.dkr.ecr.<regiune>.amazonaws.com/ (cu / la final) = imaginile publicate în AWS ECR.
 services:
   db:
     image: mysql:8.4
@@ -6,11 +8,11 @@ services:
       MYSQL_USER: atelier_app
       MYSQL_PASSWORD: change-me-app-password
       MYSQL_ROOT_PASSWORD: change-me-root-password
-    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    command: ['--character-set-server=utf8mb4', '--collation-server=utf8mb4_0900_ai_ci']
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -u root -p"$$MYSQL_ROOT_PASSWORD" --silent']
       interval: 5s
       timeout: 5s
       retries: 20
@@ -19,12 +21,12 @@ services:
 
   api:
     build: .
-    image: atelier-consiliere-api:${TAG:-latest}
+    image: ${REGISTRY:-}atelier-consiliere-api:${TAG:-latest}
     expose:
-      - "3000"
+      - '3000'
     environment:
       DB_HOST: db
-      DB_PORT: "3306"
+      DB_PORT: '3306'
       DB_NAME: atelier
       DB_USER: atelier_app
       DB_PASSWORD: change-me-app-password
@@ -35,7 +37,11 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/health/ready').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))\""]
+      test:
+        [
+          'CMD-SHELL',
+          'node -e "fetch(''http://127.0.0.1:3000/health/ready'').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"'
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -46,9 +52,9 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    image: atelier-consiliere-web:${TAG:-latest}
+    image: ${REGISTRY:-}atelier-consiliere-web:${TAG:-latest}
     ports:
-      - "${WEB_PORT:-3000}:80"
+      - '${WEB_PORT:-3000}:80'
     depends_on:
       api:
         condition: service_healthy

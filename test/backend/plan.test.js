@@ -9,7 +9,7 @@ import {
     normalize,
     pickModule,
     validateRequest
-} from '../utils/plan.js';
+} from '../../utils/plan.js';
 import { loadSite } from './helpers/fake-db.js';
 
 const site = loadSite();
@@ -31,7 +31,13 @@ test('validateRequest accepts a valid request', () => {
     assert.equal(validateRequest(BASE, new Set(['9'])).sedinte, '3');
 });
 
-for (const [field, value] of [['public', 'Altcineva'], ['tip', 'x'], ['sedinte', '7'], ['tema', 'ab'], ['situatie', 'scurt']]) {
+for (const [field, value] of [
+    ['public', 'Altcineva'],
+    ['tip', 'x'],
+    ['sedinte', '7'],
+    ['tema', 'ab'],
+    ['situatie', 'scurt']
+]) {
     test(`validateRequest rejects an invalid "${field}"`, () => {
         assert.throws(() => validateRequest({ ...BASE, [field]: value }, new Set(['9'])), ValidationError);
     });
@@ -49,7 +55,10 @@ test('validateRequest rejects non-objects', () => {
 test('plan has exactly the requested number of sessions', () => {
     for (const n of [1, 4, 10]) {
         const plan = buildPlan({ ...BASE, sedinte: String(n) }, site.clase['9']);
-        assert.deepEqual(plan.sedinte.map((s) => s.nr), Array.from({ length: n }, (_, i) => i + 1));
+        assert.deepEqual(
+            plan.sedinte.map((s) => s.nr),
+            Array.from({ length: n }, (_, i) => i + 1)
+        );
     }
 });
 
@@ -61,7 +70,10 @@ test('a career theme picks the career module', () => {
 test('the competence is copied from the curriculum of the class', () => {
     const plan = buildPlan(BASE, site.clase['9']);
     const coduri = site.clase['9'].module.flatMap((m) => m.competente.map(([cod]) => cod));
-    assert.ok(coduri.some((cod) => plan.competenta.startsWith(`${cod}.`)), plan.competenta);
+    assert.ok(
+        coduri.some((cod) => plan.competenta.startsWith(`${cod}.`)),
+        plan.competenta
+    );
 });
 
 test('group activities avoid personal disclosure', () => {

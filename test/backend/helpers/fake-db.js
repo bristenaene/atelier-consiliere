@@ -1,7 +1,7 @@
 // Bază de date falsă, încărcată din data/site.json, ca testele unitare să ruleze fără MySQL.
 import { readFileSync } from 'node:fs';
 
-export const loadSite = () => JSON.parse(readFileSync(new URL('../../data/site.json', import.meta.url), 'utf8'));
+export const loadSite = () => JSON.parse(readFileSync(new URL('../../../data/site.json', import.meta.url), 'utf8'));
 
 export function createFakeDb({ healthy = true } = {}) {
     const site = loadSite();

@@ -1,0 +1,5 @@
+# Contextul imaginii web (BuildKit folosește acest fișier în locul .dockerignore din rădăcină):
+# doar fișierele statice și configurația Nginx.
+*
+!public/
+!frontend/nginx.conf

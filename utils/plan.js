@@ -15,20 +15,64 @@ export const VARSTE = Array.from({ length: 15 }, (_, i) => String(i + 3)); // 3�
 
 // Cuvinte-cheie (fără diacritice) care orientează alegerea domeniului din programă.
 const DOMENII_CHEIE = {
-    emo: ['emot', 'furi', 'anxiet', 'stres', 'trist', 'frica', 'teama', 'conflict', 'coleg',
-        'prieten', 'bullying', 'agresiv', 'timid', 'izol', 'relati', 'comunic'],
-    inv: ['invat', 'scoal', 'note', 'nota', 'teme', 'motiva', 'atenti', 'concentr',
-        'evaluar', 'examen', 'test', 'absent', 'lectur'],
-    car: ['carier', 'meser', 'ocupat', 'liceu', 'facultat', 'profes', 'admiter',
-        'orientar', 'viitor', 'decizi'],
-    auto: ['sine', 'stima', 'increder', 'autocunoast', 'sanat', 'somn', 'aliment',
-        'sport', 'ecran', 'telefon', 'joc']
+    emo: [
+        'emot',
+        'furi',
+        'anxiet',
+        'stres',
+        'trist',
+        'frica',
+        'teama',
+        'conflict',
+        'coleg',
+        'prieten',
+        'bullying',
+        'agresiv',
+        'timid',
+        'izol',
+        'relati',
+        'comunic'
+    ],
+    inv: [
+        'invat',
+        'scoal',
+        'note',
+        'nota',
+        'teme',
+        'motiva',
+        'atenti',
+        'concentr',
+        'evaluar',
+        'examen',
+        'test',
+        'absent',
+        'lectur'
+    ],
+    car: ['carier', 'meser', 'ocupat', 'liceu', 'facultat', 'profes', 'admiter', 'orientar', 'viitor', 'decizi'],
+    auto: ['sine', 'stima', 'increder', 'autocunoast', 'sanat', 'somn', 'aliment', 'sport', 'ecran', 'telefon', 'joc']
 };
 
 // Semnale care cer prioritizarea siguranței (fără a pune vreun diagnostic).
-const RISC_CHEIE = ['autovatam', 'se taie', 'sinucid', 'moarte', 'abuz', 'batut', 'bate ',
-    'lovit', 'violent', 'neglij', 'drog', 'alcool', 'substant', 'fug de acasa',
-    'fuga de acasa', 'amenint', 'pericol', 'agresiune sexual'];
+const RISC_CHEIE = [
+    'autovatam',
+    'se taie',
+    'sinucid',
+    'moarte',
+    'abuz',
+    'batut',
+    'bate ',
+    'lovit',
+    'violent',
+    'neglij',
+    'drog',
+    'alcool',
+    'substant',
+    'fug de acasa',
+    'fuga de acasa',
+    'amenint',
+    'pericol',
+    'agresiune sexual'
+];
 
 export const TEXT_SIGURANTA =
     'Situația descrisă poate indica un risc pentru siguranța elevului. Înainte de orice ' +
@@ -38,7 +82,10 @@ export const TEXT_SIGURANTA =
 
 // „Învățare” → „invatare”: litere mici, fără diacritice (ș, ț, ă, â, î).
 export function normalize(text) {
-    return String(text ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return String(text ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '');
 }
 
 export class ValidationError extends Error {}
@@ -115,7 +162,9 @@ function sedinta(nr, total, tema, durata, grup) {
     const anonim = grup ? ' (personaje fictive, fără dezvăluiri personale în fața grupului)' : '';
     if (nr === 1) {
         return {
-            nr, titlu: 'Cunoaștere și stabilirea obiectivelor', durata,
+            nr,
+            titlu: 'Cunoaștere și stabilirea obiectivelor',
+            durata,
             scop: 'Construirea relației de încredere și clarificarea așteptărilor.',
             activitati: [
                 'Joc de cunoaștere scurt, potrivit vârstei.',
@@ -129,7 +178,9 @@ function sedinta(nr, total, tema, durata, grup) {
     }
     if (nr === total) {
         return {
-            nr, titlu: 'Evaluare și încheiere', durata,
+            nr,
+            titlu: 'Evaluare și încheiere',
+            durata,
             scop: 'Recunoașterea progresului și planul pentru perioada următoare.',
             activitati: [
                 'Revizuirea obiectivelor din prima ședință.',
@@ -142,7 +193,9 @@ function sedinta(nr, total, tema, durata, grup) {
         };
     }
     return {
-        nr, titlu: `Explorare și exersare (${nr - 1})`, durata,
+        nr,
+        titlu: `Explorare și exersare (${nr - 1})`,
+        durata,
         scop: 'Înțelegerea situației și exersarea unor strategii noi.',
         activitati: [
             'Revenire asupra sarcinii de la ședința anterioară.',
@@ -164,7 +217,8 @@ export function buildPlan(f, clasa) {
     const cine = clasa ? clasa.nume : `${f.varsta} ani`;
     return {
         titlu: `Plan de intervenție: ${f.tema}`,
-        rezumat: `Schelet de plan pentru ${f.public.toLowerCase()} (${cine}), în ${n} ` +
+        rezumat:
+            `Schelet de plan pentru ${f.public.toLowerCase()} (${cine}), în ${n} ` +
             `${n === 1 ? 'ședință' : 'ședințe'}. Completați activitățile după cunoașterea situației.`,
         prioritateSiguranta: detectRisk(text) ? TEXT_SIGURANTA : '',
         destinatari: `${f.public} · ${cine}`,
@@ -191,10 +245,7 @@ export function buildPlan(f, clasa) {
             'Utilizarea strategiei exersate, observată sau relatată.',
             'Autoevaluarea pe o scală de la 1 la 10, la început și la final.'
         ],
-        ces: [
-            'Instrucțiuni scurte, cu suport vizual.',
-            'Timp suplimentar și sarcini împărțite în pași mici.'
-        ],
+        ces: ['Instrucțiuni scurte, cu suport vizual.', 'Timp suplimentar și sarcini împărțite în pași mici.'],
         semnaleSpecialist: [
             'Dificultățile se accentuează sau nu se ameliorează după intervenție.',
             'Apar semne de risc pentru siguranța elevului sau a altora.',
