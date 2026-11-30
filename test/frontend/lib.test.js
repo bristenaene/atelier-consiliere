@@ -98,7 +98,10 @@ test('planText turns a backend plan into readable text with every session', () =
 });
 
 test('planText puts the safety section first when the plan has one', () => {
-    const plan = buildPlan({ ...VALID, situatie: 'Elevul spune că este lovit de colegi în pauze și îi e frică.' }, site.clase['7']);
+    const plan = buildPlan(
+        { ...VALID, situatie: 'Elevul spune că este lovit de colegi în pauze și îi e frică.' },
+        site.clase['7']
+    );
     assert.equal(plan.prioritateSiguranta, TEXT_SIGURANTA);
     assert.match(planText(plan), /PRIORITATE: SIGURANȚA/);
 });

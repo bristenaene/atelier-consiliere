@@ -22,7 +22,10 @@ test('materials point to an existing class and module', () => {
     for (const m of site.materiale.filter((x) => x.clasa)) {
         const clasa = site.clase[m.clasa];
         assert.ok(clasa, `${m.id}: clasa ${m.clasa} nu există`);
-        assert.ok(clasa.module.some((mod) => mod.id === m.modul), `${m.id}: modulul ${m.modul} nu există`);
+        assert.ok(
+            clasa.module.some((mod) => mod.id === m.modul),
+            `${m.id}: modulul ${m.modul} nu există`
+        );
     }
 });
 

@@ -45,8 +45,13 @@ test('a material can be opened', async () => {
 for (const n of [2, 4]) {
     test(`an intervention plan with ${n} sessions is created and stored`, async () => {
         const r = await post('/api/interventii', {
-            public: 'Elev', tip: 'Consiliere individuală', sedinte: String(n), varsta: '', clasa: '8',
-            tema: 'Test de integrare', situatie: 'Situație fictivă folosită de pipeline-ul de staging.'
+            public: 'Elev',
+            tip: 'Consiliere individuală',
+            sedinte: String(n),
+            varsta: '',
+            clasa: '8',
+            tema: 'Test de integrare',
+            situatie: 'Situație fictivă folosită de pipeline-ul de staging.'
         });
         assert.equal(r.status, 201);
         const body = await r.json();
