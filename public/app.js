@@ -1,15 +1,8 @@
 (function(){
   /* ---------- funcții ajutătoare ---------- */
   const EMPTY_SITE = { actualizat:'', cicluri:[], competenteGenerale:{}, clase:{}, materiale:[], resurse:[], cariera:[] };
-  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  /* Aceleași reguli ca în backend (utils/plan.js), ca mesajul să apară imediat. */
-  function validateForm(f){
-    if(!f.varsta && !f.clasa) return 'Alegeți vârsta sau clasa.';
-    if((f.tema||'').length < 3) return 'Completați tema generală.';
-    if((f.situatie||'').length < 20) return 'Descrieți situația în cel puțin o propoziție.';
-    return '';
-  }
+  /* esc, validateForm, opts, countLabel și planText vin din lib.js (testate în test/frontend). */
+  const { esc, validateForm, opts, countLabel, planText } = window.AtelierLib;
 
   /* Datele site-ului vin din API (GET /api/site), care le citește din MySQL. */
   async function loadSite(){
@@ -95,7 +88,7 @@
       ${cy.notaProgram?`<p class="note" style="margin-top:10px">${esc(cy.notaProgram)}</p>`:''}
       <section><h2>${cy.id==='prescolar'?'Domenii de dezvoltare':'Competențe generale'}</h2><ul class="plain">${(S.competenteGenerale[id]||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul></section>
       <section><h2>${cy.id==="prescolar"?"Alege grupa":"Alege clasa"}</h2>
-        <div class="cross" style="margin-top:14px">${cy.clase.map(k=>{const c=S.clase[k];const n=S.materiale.filter(m=>m.clasa===k).length;return `<a href="#clasa-${k}"><b>${esc(c.nume)}</b><span>${esc(c.accent)} · ${n} ${n===1?'material':'materiale'}</span></a>`}).join('')}</div>
+        <div class="cross" style="margin-top:14px">${cy.clase.map(k=>{const c=S.clase[k];const n=S.materiale.filter(m=>m.clasa===k).length;return `<a href="#clasa-${k}"><b>${esc(c.nume)}</b><span>${esc(c.accent)} · ${countLabel(n)}</span></a>`}).join('')}</div>
       </section>`;
   }
 
@@ -198,7 +191,6 @@
   const EXEMPLU = { public:"Elev", tip:"Consiliere individuală", sedinte:"4", varsta:"", clasa:"8", tema:"Gestionarea anxietății înaintea Evaluării Naționale",
     situatie:"Elevul manifestă îngrijorare intensă înaintea lucrărilor și simulărilor, spune că „oricum o să iau notă mică”, doarme prost în săptămâna testelor și a lipsit la ultima simulare. Rezultatele de peste an sunt bune. Părinții sunt implicați și îngrijorați." };
 
-  function opts(list, val, ph){ return (ph?`<option value="">${ph}</option>`:'') + list.map(v=>{const [k,t]=Array.isArray(v)?v:[v,v];return `<option value="${esc(k)}"${String(k)===String(val)?' selected':''}>${esc(t)}</option>`}).join(''); }
 
   function interventii(){
     const f = IV.form || { public:"Elev", tip:"Consiliere individuală", sedinte:"4", varsta:"", clasa:"", tema:"", situatie:"" };
@@ -283,18 +275,6 @@
       </div>
       <p class="note" style="margin-top:10px">Schelet generat automat. Verificați-o și adaptați-o; nu înlocuiește evaluarea și judecata profesională a consilierului.</p>
     </article>`;
-  }
-
-  function planText(p){
-    const L = (t,a) => (Array.isArray(a)&&a.length)?`\n${t}\n`+a.map(x=>'- '+x).join('\n')+'\n':'';
-    let s = `${p.titlu||'Plan de intervenție'}\n\n${p.rezumat||''}\n`;
-    if(p.prioritateSiguranta) s += `\nPRIORITATE: SIGURANȚA\n${p.prioritateSiguranta}\n`;
-    s += `\nDestinatari: ${p.destinatari||''}\nFormat: ${p.format||''}\nCompetența din programă: ${p.competenta||'de confirmat'}\nObiectiv general: ${p.obiectivGeneral||''}\n`;
-    s += L('Obiective specifice',p.obiectiveSpecifice);
-    (p.sedinte||[]).forEach(x=>{ s += `\nȘedința ${x.nr}: ${x.titlu} (${x.durata||''})\nScop: ${x.scop||''}\n` + (x.activitati||[]).map(a=>'- '+a).join('\n') + (x.materiale&&x.materiale.length?`\nMateriale: ${x.materiale.join('; ')}`:'') + (x.reflectie?`\nReflecție: ${x.reflectie}`:'') + '\n'; });
-    s += L('Implicarea părinților',p.parinti)+L('Colaborarea cu profesorii',p.profesori)+L('Indicatori de progres',p.indicatori)+L('Adaptări pentru elevii cu CES',p.ces)+L('Când se recomandă un specialist',p.semnaleSpecialist);
-    s += `\nUnde cer ajutor: consilierul școlar, părinții, dirigintele; Telefonul Copilului 116 111; urgențe 112.\n`;
-    return s;
   }
 
   function readForm(){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApp } from '../routes.js';
+import { createApp } from '../../routes.js';
 import { createFakeDb } from './helpers/fake-db.js';
 
 const INFO = { version: '1.0.0', build: '42', color: 'blue' };

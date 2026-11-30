@@ -9,7 +9,7 @@ import {
     normalize,
     pickModule,
     validateRequest
-} from '../utils/plan.js';
+} from '../../utils/plan.js';
 import { loadSite } from './helpers/fake-db.js';
 
 const site = loadSite();

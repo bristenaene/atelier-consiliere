@@ -1,6 +1,5 @@
 /* Stiluri de bază */
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
 
@@ -22,7 +21,7 @@ img{max-width:100%}
   --blue:#8DB4EC; --blue-soft:#1C2E4A; --orange:#F39A58; --orange-soft:#3A2617;
   --warn-bg:#2F2215; --warn-line:#8A5A2B; color-scheme:dark }
 
-body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-body)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 a{color:var(--blue)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}

@@ -8,5 +8,16 @@ README.md
 frontend
 test
 integration
+ui-tests
+playwright.config.js
+playwright-report
+test-results
+infrastructure
+scripts
+docs
 eslint.config.js
+.prettierrc.json
+.prettierignore
+.stylelintrc.json
+.htmlvalidate.json
 .env
