@@ -1,3 +1,5 @@
+# REGISTRY gol = imagini locale (docker compose up --build).
+# REGISTRY=<cont>.dkr.ecr.<regiune>.amazonaws.com/ (cu / la final) = imaginile publicate în AWS ECR.
 services:
   db:
     image: mysql:8.4
@@ -19,7 +21,7 @@ services:
 
   api:
     build: .
-    image: atelier-consiliere-api:${TAG:-latest}
+    image: ${REGISTRY:-}atelier-consiliere-api:${TAG:-latest}
     expose:
       - '3000'
     environment:
@@ -50,7 +52,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    image: atelier-consiliere-web:${TAG:-latest}
+    image: ${REGISTRY:-}atelier-consiliere-web:${TAG:-latest}
     ports:
       - '${WEB_PORT:-3000}:80'
     depends_on:

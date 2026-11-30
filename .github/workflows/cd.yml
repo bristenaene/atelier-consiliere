@@ -1,0 +1,217 @@
+# Pipeline 2: Staging (automat) și Production (cu aprobare manuală)
+# Rulează la fiecare merge sau commit pe main ori release:
+#   1. construiește imaginile frontend (web) și backend (api)
+#   2. le etichetează cu numărul unic al build-ului și le publică în AWS ECR
+#   3. pornește mediul de staging din imaginile publicate
+#   4. rulează testele de integrare (API) și testele UI (Playwright) pe staging
+#   5. marchează build-ul ca „staging” și așteaptă aprobarea pentru Production
+#   6. după aprobare: eticheta „production” trece pe același build, apoi verificarea finală
+# Configurare (secrete AWS, mediile staging/production, aprobatori): docs/PIPELINES.md
+name: CD
+
+on:
+  push:
+    branches: [main, release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'eu-central-1' }}
+  NODE_VERSION: '22'
+  # Numărul unic al build-ului = eticheta imaginilor (1, 2, 3, ...)
+  TAG: ${{ github.run_number }}
+
+jobs:
+  build-and-push:
+    name: Build and push images to ECR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build frontend and backend images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+        run: docker compose build api web
+
+      - name: Push images tagged with the build number
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+        run: |
+          docker compose push api web
+          {
+            echo "## Imagini publicate în ECR — build $TAG"
+            echo "Commit: \`$GITHUB_SHA\` pe \`$GITHUB_REF_NAME\`"
+            echo
+            echo "- \`${REGISTRY}atelier-consiliere-api:$TAG\`"
+            echo "- \`${REGISTRY}atelier-consiliere-web:$TAG\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-staging:
+    name: Deploy to Staging and test
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Start Staging from the ECR images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+          APP_COLOR: staging
+        run: |
+          export APP_VERSION=$(node -p "require('./package.json').version")
+          docker compose -p atelier-staging pull api web
+          docker compose -p atelier-staging up -d --no-build --wait --wait-timeout 180
+          docker compose -p atelier-staging ps
+
+      - name: API integration tests
+        env:
+          BASE_URL: http://localhost:3000
+        run: npm run test:integration
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: UI tests (Playwright)
+        env:
+          BASE_URL: http://localhost:3000
+          EXPECTED_BUILD: ${{ env.TAG }}
+          EXPECTED_ENV: staging
+        run: npm run test:ui
+
+      - name: Upload the UI test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-staging-${{ env.TAG }}
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -p atelier-staging logs --tail 100
+
+      - name: Mark this build as the current Staging version
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+        run: |
+          for service in api web; do
+            docker tag "${REGISTRY}atelier-consiliere-$service:$TAG" "${REGISTRY}atelier-consiliere-$service:staging"
+            docker push "${REGISTRY}atelier-consiliere-$service:staging"
+          done
+          {
+            echo "## Staging: build $TAG a trecut testele de integrare și UI"
+            echo "Imaginile au primit eticheta \`staging\`. Urmează aprobarea pentru Production."
+            echo
+            echo "Pe calculatorul local: \`.\\scripts\\deploy.ps1 -Environment staging\` (http://localhost:3001)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stop Staging
+        if: always()
+        run: docker compose -p atelier-staging down -v
+
+  # Jobul așteaptă aprobarea unui reviewer (mediul „production” are „Required reviewers”).
+  deploy-production:
+    name: Deploy to Production (manual approval)
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # Aceeași imagine testată pe staging, fără rebuild: doar eticheta „production” se mută.
+      - name: Promote build to Production
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+        run: |
+          for service in api web; do
+            docker pull "${REGISTRY}atelier-consiliere-$service:$TAG"
+            docker tag "${REGISTRY}atelier-consiliere-$service:$TAG" "${REGISTRY}atelier-consiliere-$service:production"
+            docker push "${REGISTRY}atelier-consiliere-$service:production"
+          done
+
+      - name: Start Production from the promoted images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+          APP_COLOR: production
+        run: |
+          export APP_VERSION=$(node -p "require('./package.json').version")
+          docker compose -p atelier-production up -d --no-build --wait --wait-timeout 180
+
+      - name: Verify the deployed version (smoke tests)
+        env:
+          BASE_URL: http://localhost:3000
+        run: |
+          npm run test:integration
+          curl -fsS "$BASE_URL/api/version" | tee version.json
+          node -e "const v = require('./version.json'); if (v.build !== process.env.TAG || v.color !== 'production') { console.error('Unexpected version', v); process.exit(1); }"
+
+      - name: Summary
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}/
+        run: |
+          {
+            echo "## Production: build $TAG aprobat și publicat"
+            echo "- \`${REGISTRY}atelier-consiliere-api:production\` → build $TAG"
+            echo "- \`${REGISTRY}atelier-consiliere-web:production\` → build $TAG"
+            echo
+            echo "Pe calculatorul local: \`.\\scripts\\deploy.ps1 -Environment production\` (http://localhost:8080)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stop the verification environment
+        if: always()
+        run: docker compose -p atelier-production down -v

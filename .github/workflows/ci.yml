@@ -1,0 +1,176 @@
+# Pipeline 1: Continuous Integration
+# Rulează la fiecare Pull Request spre main sau release (de obicei din development).
+# Verificarea „CI result” trebuie setată ca obligatorie în regulile branch-ului main,
+# ca un PR cu erori să nu poată fi unit (vezi docs/PIPELINES.md).
+name: CI
+
+on:
+  pull_request:
+    branches: [main, release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  lint-backend:
+    name: Lint backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: ESLint and Prettier (server, utilities, tests)
+        run: npm run lint:backend
+
+  lint-frontend:
+    name: Lint frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: ESLint, Stylelint, html-validate and Prettier (public/)
+        run: npm run lint:frontend
+
+  lint-docker:
+    name: Lint Dockerfiles and Compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Hadolint
+        run: |
+          docker run --rm -i hadolint/hadolint < Dockerfile
+          docker run --rm -i hadolint/hadolint < frontend/Dockerfile
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+
+  build:
+    name: Build images
+    needs: lint-docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check Dockerfiles (BuildKit checks)
+        run: |
+          docker build --check -f Dockerfile .
+          docker build --check -f frontend/Dockerfile .
+      - name: Build backend and frontend images
+        run: |
+          docker build -t atelier-consiliere-api:ci -f Dockerfile .
+          docker build -t atelier-consiliere-web:ci -f frontend/Dockerfile .
+      - name: Check the images contain what they need
+        run: |
+          docker run --rm atelier-consiliere-api:ci node -e "import('./routes.js').then(() => console.log('api ok'))"
+          docker run --rm atelier-consiliere-web:ci sh -c \
+            "test -f /usr/share/nginx/html/index.html && test -f /usr/share/nginx/html/lib.js && grep -q 'proxy_pass http://api:3000' /etc/nginx/conf.d/default.conf && echo 'web ok'"
+
+  test-backend:
+    name: Unit tests backend
+    needs: lint-backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: API routes, intervention plans, dates, site content
+        run: npm run test:backend
+
+  test-frontend:
+    name: Unit tests frontend
+    needs: lint-frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Frontend helpers (public/lib.js)
+        run: npm run test:frontend
+
+  # Rezultatul final: verificarea obligatorie pentru merge. Comentează pe PR ce a picat.
+  ci-result:
+    name: CI result
+    if: always()
+    needs: [lint-backend, lint-frontend, lint-docker, build, test-backend, test-frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Report the result on the Pull Request
+        uses: actions/github-script@v8
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        with:
+          script: |
+            const needs = JSON.parse(process.env.NEEDS);
+            const failed = Object.entries(needs).filter(([, j]) => j.result !== 'success');
+            const marker = '<!-- atelier-ci-report -->';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const issue_number = context.payload.pull_request.number;
+
+            let body;
+            if (failed.length === 0) {
+              body = `${marker}\n### ✅ CI a trecut\nLint, build și teste unitare pentru frontend și backend sunt în regulă. PR-ul poate fi unit.\n\n[Detalii rulare](${runUrl})`;
+            } else {
+              // Pașii care au eșuat, cu link direct la log-ul fiecărui job
+              const { data } = await github.rest.actions.listJobsForWorkflowRun({
+                owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId, per_page: 100
+              });
+              const rows = data.jobs
+                .filter((j) => j.conclusion === 'failure')
+                .map((j) => {
+                  const steps = (j.steps || []).filter((s) => s.conclusion === 'failure').map((s) => s.name);
+                  return `| [${j.name}](${j.html_url}) | ${steps.join(', ') || '–'} |`;
+                });
+              const skipped = failed.filter(([, j]) => j.result === 'skipped').map(([id]) => `\`${id}\``);
+              body = [
+                marker,
+                '### ❌ CI a eșuat: PR-ul nu poate fi unit',
+                '',
+                '| Job | Pasul care a eșuat |',
+                '|---|---|',
+                ...rows,
+                '',
+                skipped.length ? `Nu au mai rulat (depind de un job eșuat): ${skipped.join(', ')}.` : '',
+                '',
+                'Rulați local `npm run lint` și `npm test`, corectați erorile și faceți push pe același branch; CI pornește din nou automat.',
+                '',
+                `[Detalii rulare](${runUrl})`
+              ].join('\n');
+            }
+
+            // Un singur comentariu per PR, actualizat la fiecare rulare
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner, repo: context.repo.repo, issue_number
+            });
+            const previous = comments.find((c) => c.body && c.body.includes(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ owner: context.repo.owner, repo: context.repo.repo, comment_id: previous.id, body });
+            } else if (failed.length > 0) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number, body });
+            }
+
+            if (failed.length > 0) core.setFailed(`Failed jobs: ${failed.map(([id]) => id).join(', ')}`);
