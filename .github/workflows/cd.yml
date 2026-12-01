@@ -116,7 +116,7 @@ jobs:
 
       - name: Upload the UI test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: playwright-report-staging-${{ env.TAG }}
           path: playwright-report/

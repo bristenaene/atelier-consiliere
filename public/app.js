@@ -34,7 +34,7 @@
 
   let S = EMPTY_SITE;
   const app = document.getElementById('app');
-  const ROMAN = { 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X' };
+  const ROMAN = { 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII' };
   const SHORT = (k) => (S.clase[k] && S.clase[k].scurt) || ROMAN[k] || k;
 
   const NAV = [
@@ -74,7 +74,7 @@
     return `
     <div class="hero">
       <span class="eyebrow">Consiliere psihopedagogică · materiale pentru profesori</span>
-      <h1>Materiale de consiliere ancorate în programă, de la grădiniță la clasa a X-a</h1>
+      <h1>Materiale de consiliere ancorate în programă, de la grădiniță la clasa a XII-a</h1>
       <p class="lead">Pentru profesori consilieri și diriginți: lecții, fișe A4, activități de grup și chestionare de autocunoaștere, organizate pe niveluri, clase și domeniile din programele în vigoare.</p>
       <p class="note">${total} materiale complete · ${S.resurse.length} resurse în banca proiectului · actualizat ${esc(S.actualizat)}</p>
     </div>
@@ -99,7 +99,7 @@
         <a href="#parinti"><b>Resurse pentru părinți</b><span>Ghiduri scurte, fără jargon, de trimis acasă.</span></a>
         <a href="#chestionare"><b>Chestionare de autocunoaștere</b><span>Reflecție, nu evaluare psihologică.</span></a>
         <a href="#interventii"><b>Plan de intervenție</b><span>Generează un plan pe ședințe pornind de la situația descrisă.</span></a>
-        <a href="#cariera"><b>Orientare în carieră</b><span>Trasee, admitere, meserii, piața muncii.</span></a>
+        <a href="#cariera"><b>Orientare în carieră</b><span>Activități pentru clasele a VIII-a și a XII-a, trasee, admitere, piața muncii.</span></a>
       </div>
     </section>
     ${total ? `<section><h2>Adăugate recent</h2><div class="mats" style="margin-top:14px">${S.materiale.slice().reverse().slice(0, 6).map(matCard).join('')}</div></section>` : ''}`;
@@ -201,7 +201,13 @@
         <div>
           <aside class="box"><h3>Materiale necesare</h3>${list(m.necesare)}</aside>
           <aside class="box"><h3>Evaluare și reflecție</h3>${list(m.evaluare)}</aside>
+          ${m.metode && m.metode.length ? `<aside class="box"><h3>Metode și organizare</h3>${list(m.metode)}</aside>` : ''}
           ${m.ces && m.ces.length ? `<aside class="box"><h3>Adaptări pentru elevii cu CES</h3>${list(m.ces)}</aside>` : ''}
+          ${
+            m.descarcari && m.descarcari.length
+              ? `<aside class="box"><h3>Fișe de descărcat</h3><ul class="plain">${m.descarcari.map((f) => `<li><a href="${esc(f.fisier)}" download>${esc(f.titlu)}</a></li>`).join('')}</ul></aside>`
+              : ''
+          }
           ${m.sensibil ? `<div style="margin-top:16px">${help()}</div>` : ''}
         </div>
       </div>`;
@@ -239,12 +245,21 @@
 
   function career() {
     const mats = S.materiale.filter((m) => m.sectiune === 'cariera');
+    const pe = (titlu, lead, k) => {
+      const lista = mats.filter((m) => m.clasa === k);
+      return `<section style="margin-top:32px"><h2>${titlu}</h2><p class="note" style="margin-top:6px">${lead}</p>
+        ${lista.length ? `<div class="mats" style="margin-top:12px">${lista.map(matCard).join('')}</div>` : `<p class="empty" style="margin-top:12px">Încă nu există activități pentru această clasă.</p>`}</section>`;
+    };
+    const altele = mats.filter((m) => m.clasa !== '8' && m.clasa !== '12');
     return `<div class="crumbs"><a href="#acasa">Acasă</a> / Orientare în carieră</div>
-      <span class="eyebrow">În special pentru clasele a VIII-a – a X-a</span>
+      <span class="eyebrow">Clasele a VIII-a – a XII-a</span>
       <h1>Orientare în carieră</h1>
-      <p class="lead">Trasee educaționale, profiluri de liceu și facultăți, meserii și piața muncii din România.</p>
-      <section><h2>Materiale</h2>${mats.length ? `<div class="mats" style="margin-top:12px">${mats.map(matCard).join('')}</div>` : `<p class="empty" style="margin-top:12px">Încă nu există materiale în această secțiune. Vezi și modulele „Managementul carierei” de la fiecare clasă.</p>`}</section>
-      <section><h2>Surse oficiale și utile</h2>
+      <p class="lead">Activități pentru cele două momente de decizie: alegerea liceului, în clasa a VIII-a, și pașii de după liceu, în clasa a XII-a. Apoi trasee educaționale, admitere și piața muncii din România.</p>
+      ${pe('Clasa a VIII-a: spre liceu', 'Autocunoaștere și primii pași spre alegerea liceului, înainte de Evaluarea Națională.', '8')}
+      ${pe('Clasa a XII-a: după liceu', 'Competențe, dovezi și decizii pentru facultate, formare profesională sau piața muncii.', '12')}
+      ${altele.length ? `<section><h2>Alte clase</h2><div class="mats" style="margin-top:12px">${altele.map(matCard).join('')}</div></section>` : ''}
+      <p class="note" style="margin-top:24px">Vezi și modulele „Managementul carierei” de la fiecare clasă.</p>
+      <section style="margin-top:40px"><h2>Surse oficiale și utile</h2>
         <p class="note" style="margin-top:6px">Calendarele, ofertele de locuri și mediile de admitere se schimbă în fiecare an școlar. Cele marcate „de verificat anual” se confirmă pe site-ul oficial înainte de a fi folosite cu elevii.</p>
         <div class="links" style="margin-top:12px">${S.cariera.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.titlu)}</b>${l.verifica ? '<span class="flag">de verificat anual</span>' : ''}<p>${esc(l.nota)}</p></a>`).join('')}</div>
       </section>`;

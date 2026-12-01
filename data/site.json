@@ -1,5 +1,5 @@
 {
- "actualizat": "29 octombrie 2026",
+ "actualizat": "1 decembrie 2026",
  "cicluri": [
   {
    "id": "prescolar",
@@ -49,7 +49,9 @@
    "nume": "Liceu",
    "clase": [
     "9",
-    "10"
+    "10",
+    "11",
+    "12"
    ],
    "disciplina": "Consiliere școlară și orientare vocațională",
    "programa": "Programa școlară Dezvoltare personală și consiliere în carieră, clasele a IX-a – a XII-a, trunchi comun",
@@ -679,6 +681,104 @@
     }
    ]
   },
+  "11": {
+   "nume": "Clasa a XI-a",
+   "ciclu": "liceu",
+   "accent": "Elevii APLICĂ: decizii informate în situații noi și variate.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și dezvoltare socio-emoțională",
+     "competente": [
+      [
+       "CS 1.1",
+       "Aprecierea unicității profilului individual și a potențialului personal pentru decizii educaționale și de carieră în vederea obținerii independenței"
+      ],
+      [
+       "CS 1.2",
+       "Manifestarea abilităților socio-emoționale ca sursă de creștere și dezvoltare într-o lume a diversității"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul învățării și al dezvoltării carierei",
+     "competente": [
+      [
+       "CS 2.1",
+       "Utilizarea eficientă a resurselor motivaționale și de timp, în vederea atingerii obiectivelor personale"
+      ],
+      [
+       "CS 2.2",
+       "Evaluarea planului de educație și de carieră pe baza deciziilor informate, cu accent pe noile tendințe în educație și ale pieței muncii"
+      ]
+     ]
+    },
+    {
+     "id": "stil",
+     "nume": "Stil de viață sănătos, echilibrat și sustenabil",
+     "competente": [
+      [
+       "CS 3.1",
+       "Aplicarea regulilor și practicilor de menținere a unui stil de viață sănătos în activitățile de zi cu zi"
+      ],
+      [
+       "CS 3.2",
+       "Elaborarea unui plan personalizat de gestionare a sănătății, a schimbării și a situațiilor de criză"
+      ]
+     ]
+    }
+   ]
+  },
+  "12": {
+   "nume": "Clasa a XII-a",
+   "ciclu": "liceu",
+   "accent": "Elevii ACȚIONEAZĂ INDEPENDENT: autonomie și tranziția spre viața de adult.",
+   "module": [
+    {
+     "id": "auto",
+     "nume": "Autocunoaștere și dezvoltare socio-emoțională",
+     "competente": [
+      [
+       "CS 1.1",
+       "Consolidarea imaginii de sine și a încrederii în resursele proprii, ca parte a procesului de dezvoltare personală, a carierei și a pregătirii pentru viața de adult"
+      ],
+      [
+       "CS 1.2",
+       "Aplicarea strategiilor personale de menținere a echilibrului emoțional și relațional"
+      ]
+     ]
+    },
+    {
+     "id": "car",
+     "nume": "Managementul învățării și al dezvoltării carierei",
+     "competente": [
+      [
+       "CS 2.1",
+       "Stimularea abilităților de leadership și de lucru în echipă pentru facilitarea învățării pe tot parcursul vieții"
+      ],
+      [
+       "CS 2.2",
+       "Susținerea gândirii antreprenoriale, a inițiativei și creativității pentru o carieră dinamică și autonomă"
+      ]
+     ]
+    },
+    {
+     "id": "stil",
+     "nume": "Stil de viață sănătos, echilibrat și sustenabil",
+     "competente": [
+      [
+       "CS 3.1",
+       "Asumarea comportamentelor responsabile personale și sociale care susțin un stil de viață sănătos și echilibrat"
+      ],
+      [
+       "CS 3.2",
+       "Implicarea în acțiuni de conștientizare privind sănătatea și bunăstarea în comunitate"
+      ]
+     ]
+    }
+   ]
+  },
   "pre35": {
    "nume": "Grupa mică și mijlocie (3–5 ani)",
    "scurt": "3–5",
@@ -909,6 +1009,164 @@
     "Imaginile pot fi mărite și cu contur gros pentru copiii cu deficiențe de vedere.",
     "Copiii care nu vorbesc încă în grup pot participa doar arătând cartonașul.",
     "Rutina se poate repeta zilnic, la începutul programului, pentru consolidare."
+   ],
+   "sensibil": false
+  },
+  {
+   "id": "ce-imi-place-ce-fac-bine",
+   "titlu": "Ce îmi place și ce fac bine",
+   "tip": "Atelier de autocunoaștere + fișă de lucru",
+   "clasa": "8",
+   "modul": "auto",
+   "sectiune": "cariera",
+   "competenta": "1.1. Reflectarea critică asupra resurselor personale și a modelelor de reușită în raport cu aspirațiile educaționale și de carieră",
+   "durata": "50 de minute",
+   "adaugat": "01.12.2026",
+   "rezumat": "Elevii notează ce le place să facă, analizează o situație în care s-au descurcat bine și descoperă un punct forte, susținut printr-un exemplu personal, și un aspect pe care vor să îl dezvolte.",
+   "obiective": [
+    "să numească două activități pe care le desfășoară cu plăcere, la școală sau în afara ei;",
+    "să descrie o situație în care s-au descurcat bine: ce aveau de făcut, ce au făcut concret și ce rezultat au obținut;",
+    "să identifice calitatea sau abilitatea pe care au folosit-o în acea situație;",
+    "să formuleze un punct forte pe care îl recunosc la ei și un aspect pe care doresc să îl dezvolte."
+   ],
+   "desfasurare": [
+    [
+     "Prezentarea temei",
+     "",
+     "Profesorul consilier școlar prezintă tema și explică sarcinile de lucru. Fișa nu are răspunsuri corecte sau greșite: și lucrurile obișnuite pot arăta ce îi place elevului și ce face bine."
+    ],
+    [
+     "Ce îmi place să fac",
+     "",
+     "Individual, elevii notează pe fișă două activități pe care le fac cu plăcere, la școală sau în timpul liber."
+    ],
+    [
+     "O situație în care m-am descurcat bine",
+     "",
+     "Elevii descriu o situație obișnuită în care s-au descurcat bine (o temă terminată, ceva organizat, un lucru reparat, un coleg ajutat): ce aveau de făcut, ce au făcut concret, care a fost rezultatul și cum s-au simțit la început și după rezultat."
+    ],
+    [
+     "Ce m-a ajutat să mă descurc",
+     "",
+     "Pornind de la situația descrisă, fiecare elev identifică o calitate sau o abilitate pe care a folosit-o și notează ce îl motivează să continue. Profesorul sprijină prin întrebări de clarificare, fără a formula răspunsurile în locul elevului."
+    ],
+    [
+     "Discuție în perechi",
+     "",
+     "Fiecare elev povestește situația folosind începuturile „Aveam de făcut…”, „Eu am…”, „La final…”. Colegul ascultă și întreabă „Ce parte ți-a ieșit cel mai bine?”, apoi schimbă rolurile. Fiecare împărtășește doar ce se simte confortabil să povestească."
+    ],
+    [
+     "Discuție cu întreaga clasă",
+     "",
+     "Pe baza câtorva exemple prezentate voluntar, clasa evidențiază legătura dintre activitățile desfășurate, modul de acțiune și punctele forte personale."
+    ],
+    [
+     "Ce rețin despre mine",
+     "",
+     "Fiecare elev completează pe fișă un lucru pe care îl face bine și un lucru pe care vrea să învețe să îl facă mai bine. Activitatea se încheie cu un scurt feedback despre ce au aflat sau au clarificat despre ei înșiși."
+    ]
+   ],
+   "necesare": [
+    "Fișa de lucru nr. 1 „Ce îmi place și ce fac bine” (de descărcat mai jos)",
+    "Instrumente de scris",
+    "Tablă și marker sau cretă"
+   ],
+   "metode": [
+    "Conversația, explicația, exercițiul",
+    "Forme de organizare: individuală, în perechi și frontală",
+    "Resurse umane: profesorul consilier școlar, elevii clasei a VIII-a și, după caz, profesorul diriginte"
+   ],
+   "evaluare": [
+    "Fișa completată: activități preferate, un punct forte susținut printr-un exemplu personal și un aspect de dezvoltat.",
+    "Fișa rămâne punct de plecare pentru conturarea profilului personal pe parcursul proiectului.",
+    "Feedback final: ce au aflat sau au clarificat elevii despre ei înșiși."
+   ],
+   "ces": [
+    "Fișa oferă o listă de cuvinte pentru emoții (bucuros, îngrijorat, curios, nesigur, mândru, ușurat etc.), pentru elevii cărora le e greu să le numească.",
+    "Dacă elevul nu găsește calitatea folosită, recitește ce a scris la „Ce ai făcut concret?”; profesorul ajută doar prin întrebări.",
+    "Elevul nu este obligat să arate colegului întreaga fișă și nici să prezinte în fața clasei."
+   ],
+   "descarcari": [
+    {
+     "titlu": "Fișa de lucru nr. 1 – Ce îmi place și ce fac bine (Word)",
+     "fisier": "/descarcari/fisa-ce-imi-place-ce-fac-bine-clasa-8.docx"
+    }
+   ],
+   "sensibil": false
+  },
+  {
+   "id": "eu-punctul-de-plecare",
+   "titlu": "Eu, punctul de plecare",
+   "tip": "Activitate + fișe de lucru (Anexele 1.1–1.3)",
+   "clasa": "12",
+   "modul": "auto",
+   "sectiune": "cariera",
+   "competenta": "CS 1.1. Consolidarea imaginii de sine și a încrederii în resursele proprii, ca parte a procesului de dezvoltare personală, a carierei și a pregătirii pentru viața de adult",
+   "durata": "50 de minute",
+   "adaugat": "01.12.2026",
+   "rezumat": "Prima activitate din proiectul „Repere pentru viitorul meu”: elevii pornesc de la experiențe concrete și își construiesc un profil de competențe susținute prin dovezi.",
+   "obiective": [
+    "să exprime cum se raportează acum la ce urmează după terminarea liceului;",
+    "să identifice experiențe concrete din ultimii 1–2 ani în care contribuția lor a contat;",
+    "să analizeze o experiență după modelul situație → acțiune → rezultat/feedback → competență;",
+    "să formuleze cel puțin două competențe susținute prin dovezi."
+   ],
+   "desfasurare": [
+    [
+     "Introducere: „Dovada, nu doar eticheta”",
+     "",
+     "Profesorul consilier școlar introduce ideea activității: o competență se susține printr-o experiență concretă, nu doar printr-o etichetă."
+    ],
+    [
+     "Anexa 1.1 – „Cum pornesc?”",
+     "",
+     "Elevii notează ce simt acum când se gândesc la ce vor face după liceu, un lucru care le este deja clar și un lucru pe care vor să îl clarifice."
+    ],
+    [
+     "Anexa 1.2 – „Unde se văd competențele mele?”",
+     "",
+     "Elevii caută experiențe din ultimii 1–2 ani, nu doar premii sau rezultate mari, în contexte diferite: școală și proiecte, voluntariat, sport, artă sau hobby, familie și responsabilități zilnice, activități digitale, muncă sau practică. Completează minimum două rânduri și aleg experiența pe care o vor analiza."
+    ],
+    [
+     "Modelul situație → acțiune → rezultat → competență",
+     "",
+     "Profesorul explică modelul de analiză: ce s-a întâmplat, ce a făcut elevul concret, ce rezultat sau feedback a primit și ce competență demonstrează experiența."
+    ],
+    [
+     "Anexa 1.3 – „Profilul meu de competențe și dovezi”",
+     "",
+     "Elevii analizează una sau două experiențe după model și formulează două competențe, fiecare cu dovada ei: „Pot demonstra că … pentru că …”."
+    ],
+    [
+     "Concluzie și reflecție",
+     "",
+     "Fiecare elev notează o competență pe care vrea să o exploreze sau să o dezvolte în continuare."
+    ]
+   ],
+   "necesare": [
+    "Anexele 1.1, 1.2 și 1.3 (de descărcat mai jos)",
+    "Instrumente de scris"
+   ],
+   "metode": [
+    "Explicația, exercițiul, conversația euristică, reflecția individuală",
+    "Locul: sala de clasă sau cabinetul de asistență psihopedagogică",
+    "Resurse umane: profesorul consilier școlar, elevii claselor a XII-a și, după caz, profesorii diriginți"
+   ],
+   "evaluare": [
+    "Fiecare elev formulează cel puțin două competențe susținute prin dovezi (Anexa 1.3).",
+    "Anexele completate intră în portofoliul elevului pentru următoarele activități ale proiectului.",
+    "Reflecția finală: competența pe care elevul vrea să o exploreze sau să o dezvolte."
+   ],
+   "ces": [
+    "Anexa 1.1 oferă o listă de cuvinte pentru emoții, pentru elevii cărora le e greu să le numească.",
+    "Contextele din Anexa 1.2 includ familia, responsabilitățile zilnice și munca, așa că fiecare elev găsește experiențe, indiferent de rezultatele școlare sau de mediul din care vine.",
+    "Elevul poate analiza o singură experiență în loc de două."
+   ],
+   "descarcari": [
+    {
+     "titlu": "Anexele 1.1–1.3 – Eu, punctul de plecare (Word)",
+     "fisier": "/descarcari/anexe-eu-punctul-de-plecare-clasa-12.docx"
+    }
    ],
    "sensibil": false
   }
