@@ -1,6 +1,6 @@
 # ATELIERUL DE CONSILIERE
 
-O aplicație Node.js și Express pentru materiale de consiliere psihopedagogică, de la grădiniță la clasa a X-a. Are trei straturi: un frontend static servit de Nginx, un API Express și o bază de date MySQL.
+O aplicație Node.js și Express pentru materiale de consiliere psihopedagogică, de la grădiniță la clasa a XII-a. Are trei straturi: un frontend static servit de Nginx, un API Express și o bază de date MySQL.
 
 ## Funcționalități
 
