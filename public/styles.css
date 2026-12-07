@@ -13,11 +13,11 @@ img {
 
 /* Layout: bandă de navigare lipicioasă + o coloană de conținut (max 1080px); hărți de clasă în grilă care se strânge la o coloană pe telefon. */
 :root {
-  --bg: #11a018;
+  --bg: #e9e346;
   --surface: #ffffff;
   --ink: #16233a;
   --muted: #55627a;
-  --line: #d9e0ec;
+  --line: #d9e0ec;git 
   --blue: #1f4e8c;
   --blue-soft: #e3ecf8;
   --orange: #d9661c;
